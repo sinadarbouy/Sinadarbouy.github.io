@@ -1,332 +1,552 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sina Darbouy</title>
+  <meta name="description" content="Sina Darbouy is a cloud engineer in Stockholm. This is the path from Shiraz to Plejd. He builds NodeRings." />
+  <link rel="canonical" href="https://sinadarbouy.github.io/" />
+  <meta name="theme-color" content="#10120f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #10120f;
+      --line: #2c3329;
+      --path: #c5d4ae;
+      --path-dim: #5d6b52;
+      --text: #e7e4da;
+      --muted: #8f9486;
+      --faint: #5e6458;
+      --card: #171a16;
+      --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+      --sans: "IBM Plex Sans", "Helvetica Neue", sans-serif;
+    }
 
-<style>
-title{
-	!important;
-}
-</style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    ::selection { background: #2c3824; color: var(--text); }
 
-<html>
-	<head>
-		<title>Sina Darbouy | PORTFOLIO</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload" style="background: #212931;color: aliceblue">
-		<!-- Wrapper -->
-			<div id="wrapper">
+    .frame {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr);
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px 96px;
+    }
 
-				<!-- Header -->
-					<header id="header" style="padding-top:4em;">
-						
-					</header>
+    .rail {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 0 32px;
+      border-right: 1px solid var(--line);
+    }
+    .rail-brand {
+      font-family: var(--serif);
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: inherit;
+      text-decoration: none;
+    }
+    .rail-brand span {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .years {
+      list-style: none;
+      margin: 48px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .years button {
+      appearance: none;
+      background: none;
+      border: 0;
+      color: var(--faint);
+      font: inherit;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      padding: 6px 0;
+      cursor: pointer;
+      text-align: left;
+    }
+    .years button[aria-current="true"] { color: var(--path); }
 
-				<!-- Menu -->
-					<nav id="menu">
-						<h2>Menu</h2>
-						<ul>
-							<li><a href="index.html">Home</a></li>
-						</ul>
-					</nav>
+    .sheet { min-width: 0; padding: 72px 0 0 56px; }
 
-				<!-- Main -->
-					<div id="main">
-						<div class="inner">
-							<header style="text-align: center;">
-								<h1>Sina Darbouy<br />
-									PORTFOLIO</h1>
-								<!-- <p>Data Analyst well versed in SQL, Python, Power BI.</p> -->
-								<!-- <p style="background-color:rgb(111 183 225 / 30%);">I’m interested in Data Science</p>
-								<p> I’m currently learning Machine learning</p> -->
-							</header>
-						<hr>
-							<h6 style="color: aliceblue;text-align: center;"> data analyst & data scientist </h4>
-						<hr>
+    .hero h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(48px, 6vw, 76px);
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+    }
+    .hero .role {
+      margin: 18px 0 0;
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--path);
+    }
+    .hero .lead {
+      max-width: 36rem;
+      margin: 22px 0 0;
+      font-size: 20px;
+      line-height: 1.45;
+      color: #c9c6bb;
+    }
+    .hero .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-top: 28px;
+      font-size: 14px;
+    }
+    .hero .links a {
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 2px;
+    }
+    .hero .links a:hover { color: var(--text); border-color: var(--path); }
 
-							<section class="tiles">
-								<article class="style6">
-									<span class="image">
-										<img src="images/pic14.jpg" alt="" />
-									</span>
-									<a href="https://github.com/sinadarbouy/Portfolio-R" target="_blank">
-										<h2>Bayesian Analysis </h2> </br>
-										<h4>R programing</h4>
-										<div class="content">
-											<p>Descriptive statistics,Poisson, Gamma-Poisson,Prior & posterior Predictive check</p>
-										</div>
-									</a>
-								</article>
-								<article class="style1">
-									<span class="image">
-										<img src="images/pic01.jpg" alt="" />
-									</span>
-									<a href="https://github.com/sinadarbouy/Portfolio-Data-Analyst/tree/master/Clean%20data%20in%20spreadsheets%20with%20sorting%20and%20filtering" target="_blank">
-										<h2>Data Cleaning</h2> </br>
-										<h4>spreadsheets</h4>
-										<div class="content">
-											<p>Clean data in spreadsheets with sorting and filtering</p>
-										</div>
-									</a>
-								</article>
-								<article class="style2">
-									<span class="image">
-										<img src="images/pic02.jpg" alt="" />
-									</span>
-									<a href="https://github.com/sinadarbouy/Portfolio-Data-Analyst/tree/master/Clean%20data%20with%20SQL%20(Nashville%20Housing%20Data)" target="_blank">
-										<h2>Data Cleaning</h2> </br>
-										<h4>SQL</h4>
-										<div class="content">
-											<p>Clean data with SQL (Nashville Housing Data)</p>
-										</div>
-									</a>
-								</article>
-								<article class="style3">
-									<span class="image">
-										<img src="images/pic03.jpg" alt="" />
-									</span>
-									<a href="https://github.com/sinadarbouy/Portfolio-Data-Analyst/tree/master/Correlation%20in%20Python/Movie%20Industry" target="_blank">
-										<h2>Correlation</h2> </br>
-										<h4>Python</h4>
-										<div class="content">
-											<p>Correlation in Python/Movie Industry.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style4">
-									<span class="image">
-										<img src="images/pic04.jpg" alt="" />
-									</span>
-									<a href="https://github.com/sinadarbouy/Portfolio-Data-Analyst/tree/master/Covid-Data%20Project"  target="_blank">
-										<h2>Covid-Data Project</h2>
-										<h4>Cleaning| SQL | visualization</h4>
-										<div class="content">
-											<p>Advance SQL.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style5">
-									<span class="image">
-										<img src="images/pic05.jpg" alt="" />
-									</span>
-									<a href="https://github.com/sinadarbouy/Portfolio-Data-Analyst/tree/master/Machine%20Learning%201%20-%20House%20price" target="_blank">
-										<h2>Machine Learning 1</h2>
-										<h4>Python</h4>
-										<div class="content">
-											<p>Machine Learning 1 - House price.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style6">
-									<span class="image">
-										<img src="images/pic06.jpg" alt="" />
-									</span>
-									<a href="https://github.com/sinadarbouy/BreakCaptcha" target="_blank">
-										<h2>BreakCaptcha</h2>
-										<h4>Python</h4>
-										<div class="content">
-											<p>Try to break captcha.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style1">
-									<span class="image">
-										<img src="images/pic07.jpg" alt="" />
-									</span>
-									<a href="https://github.com/sinadarbouy/Data-Engineering" target="_blank">
-										<h2>Data-Engineering</h2>
-										<h4>Python</h4>
-										<div class="content">
-										</div>
-									</a>
-								</article>
-							</section>
-							<hr>
-							<h6 style="color: aliceblue;text-align: center;"> Coding Challenge </h4>
-							<hr>
-							<section class="tiles">
-								<article class="style2">
-									<span class="image">
-										<img src="images/pic07.jpg" alt="" />
-									</span>
-									<a href="https://github.com/sinadarbouy/einride-hackathon" target="_blank">
-										<h2>Hackathon 1</h2>
-										<h4>einride - Self-Driving</h4>
-										<div class="content">
-											<p>Ranked in fourth place.</p>
-											<p>Autonomous lane navigation via OpenCV</p>
-										</div>
-									</a>
-								</article>
-								<article class="style3">
-									<span class="image">
-										<img src="images/pic08.jpg" alt="" />
-									</span>
-									<a href="https://gitlab.com/b2467/bypass_huawei_challenge" target="_blank">
-										<h2>Hackathon 2</h2>
-										<h4>Real time system - huawei</h4>
-										<div class="content">
-											<p>Ranked in fourth place.</p>
-											<p>Developed Dynamic Priority Scheduling via Python</p>
-											<p>Solve 30 cases</p>
-										</div>
-									</a>
-								</article>
-								<article class="style4">
-									<span class="image">
-										<img src="images/pic09.jpg" alt="" />
-									</span>
-									<a href="https://github.com/sinadarbouy/Coding-Python" target="_blank">
-										<h2>Coding-Python </h2>
-										<h4>Solve Problems with python</h4>
-										<div class="content">
-										</div>
-									</a>
-								</article>
-								<article class="style5">
-									<span class="image">
-										<img src="images/pic10.jpg" alt="" />
-									</span>
-									<a href="https://github.com/sinadarbouy/natas" target="_blank">
-										<h2>Solve natas problems </h2>
-										<h4></h4>
-										<div class="content">
-										</div>
-									</a>
-								</article>
-								<article class="style6">
-									<span class="image">
-										<img src="images/pic11.jpg" alt="" />
-									</span>
-									<a href="https://github.com/sinadarbouy/portfolio-Java" target="_blank">
-										<h2>Portfolio-Java </h2>
-										<h4>Tracker API</h4>
-										<div class="content">
-											<p>Spring Boot</p>
-											<p>Postgres Sql</p>
-											<p>JWT</p>
-										</div>
-									</a>
-								</article>
-								<article class="style1">
-									<span class="image">
-										<img src="images/pic12.jpg" alt="" />
-									</span>
-									<a href="https://github.com/sinadarbouy/QA_Assignment" target="_blank">
-										<h2>QA_Assignment</h2>
-										<h4>Write test case with many techniques</h4>
-										<div class="content">
-											<p>junit</p>
-											<p>randoop</p>
-											<p>property base testing</p>
-										</div>
-									</a>
-								</article>
-								<article class="style2">
-									<span class="image">
-										<img src="images/pic12.jpg" alt="" />
-									</span>
-									<a href="https://github.com/sinadarbouy/Portfolio-.Net" target="_blank">
-										<h2>Portfolio-.Net </h2>
-										<h4>eCommerce WebSite</h4>
-										<div class="content">
-										</div>
-									</a>
-								</article>
-							</section>
-							<hr>
-							<h6 style="color: aliceblue;text-align: center;"> WebSite | .Net </h4>
-							<hr>
-							<section class="tiles">
-								<article class="style3">
-									<span class="image">
-										<img src="images/pic14.jpg" alt="" />
-									</span>
-									<a href="https://kipaa.ir/"  target="_blank">
-										<h2>Kipaa</h2>
-										<div class="content">
-											<p>The largest and most reliable credit switch in Iran.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style1">
-									<span class="image">
-										<img src="images/pic09.jpg" alt="" />
-									</span>
-									<a href="https://www.eramkala.ir/" target="_blank">
-										<h2>Eramkala</h2>
-										<h4>eCommerce Websites</h4>
-										<div class="content">
-											<p>eCommerce Websites.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style5">
-									<span class="image">
-										<img src="images/pic10.jpg" alt="" />
-									</span>
-									<a href="https://glorit.ir/" target="_blank">
-										<h2>Glorit</h2>
-										<div class="content">
-											<p></p>
-										</div>
-									</a>
-								</article>
-								<article class="style6">
-									<span class="image">
-										<img src="images/pic11.jpg" alt="" />
-									</span>
-									<a href="http://www.ebss.ir/" target="_blank">
-										<h2>Ebss</h2>
-										<h4>Online accounting</h4>
-										<div class="content">
-											<p>Online accounting.</p>
-										</div>
-									</a>
-								</article>
-								<article class="style4">
-									<span class="image">
-										<img src="images/pic12.jpg" alt="" />
-									</span>
-									<a href="https://atsez.ir/" target="_blank">
-										<h2>Atsez</h2>
-										<div class="content">
-											<p>freelance project about Gym (Registration & Absence and Presence)</p>												.</p>
-										</div>
-									</a>
-								</article>
-							</section>
-						</div>
-					</div>
+    .trail {
+      position: relative;
+      margin-top: 72px;
+    }
+    .trail svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .marker {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      margin: -4px 0 0 -4px;
+      background: var(--path);
+      z-index: 2;
+      pointer-events: none;
+    }
 
-				<!-- Footer -->
-					<footer id="footer" style="background-color:rgb(88 88 88 / 15%)">
-						<div class="inner">
-						
-							<section>
-								<h2>Follow</h2>
-								<ul class="icons">
-									<li><a href="https://www.linkedin.com/in/sina-darbouy/"  target="_blank" class="icon brands style2 fa fa-linkedin"><span class="label">linkedin</span></a></li>
-									<li><a href="https://github.com/sinadarbouy?tab=repositories"  target="_blank" class="icon brands style2 fa-github"><span class="label">GitHub</span></a></li>
-									<li><a href="tel:+46762887292" class="icon solid style2 fa-phone"><span class="label">Phone</span></a></li>
-									<li><a href="mailto: Sinadarbouy@gmail.com" class="icon solid style2 fa-envelope"><span class="label">Email</span></a></li>
-								</ul>
-							</section>
-							<ul class="copyright" style="color: white !important;">
-								<li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-							</ul>
-						</div>
-					</footer>
+    .stop {
+      min-height: 268px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .stop.west { justify-content: flex-start; }
+    .stop.east { justify-content: flex-end; }
 
-			</div>
+    .card {
+      width: min(420px, 46%);
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 22px 22px 18px;
+    }
+    .stop.is-active .card { border-color: var(--path); }
+    .card .meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 14px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .stop.is-active .card .meta { color: var(--path); }
+    .card h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 32px;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .card .place {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .card .summary {
+      margin: 14px 0 0;
+      color: #c9c6bb;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .card .more {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 0;
+      background: none;
+      border: 0;
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    .card .more:hover { color: var(--text); }
+    .card .detail {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: #c9c6bb;
+      font-size: 14px;
+    }
+    .card.is-open .detail { display: block; }
+    .detail ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .detail li {
+      padding: 4px 0 4px 14px;
+      position: relative;
+    }
+    .detail li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 11px;
+      width: 5px;
+      height: 1px;
+      background: var(--path);
+    }
+    .detail a {
+      color: var(--text);
+      text-underline-offset: 3px;
+    }
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+    .end {
+      position: relative;
+      z-index: 1;
+      margin: 12px auto 0;
+      max-width: 420px;
+      text-align: center;
+      padding-top: 12px;
+    }
+    .end .here {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--path);
+    }
+    .end h2 {
+      margin: 10px 0 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 40px;
+      letter-spacing: -0.03em;
+    }
+    .end p {
+      margin: 12px auto 0;
+      max-width: 28rem;
+      color: var(--muted);
+    }
+    .end p a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--path-dim);
+      padding-bottom: 1px;
+    }
+    .end p a:hover { border-color: var(--path); }
+    .end .links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-top: 22px;
+      font-size: 14px;
+    }
+    .end .links a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--path-dim);
+      padding-bottom: 2px;
+    }
+    .end .links a:hover { border-color: var(--path); }
 
-	</body>
+    @media (max-width: 800px) {
+      .frame {
+        grid-template-columns: 1fr;
+        padding: 0 20px 72px;
+      }
+      .rail {
+        position: sticky;
+        top: 0;
+        height: auto;
+        z-index: 5;
+        background: var(--bg);
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 16px 0 12px;
+        gap: 12px;
+      }
+      .years {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 14px;
+      }
+      .sheet { padding: 28px 0 0; }
+      .trail svg { display: none; }
+      .trail {
+        margin-left: 8px;
+        padding-left: 22px;
+        border-left: 1px solid var(--path-dim);
+      }
+      .stop { min-height: 0; margin: 28px 0; display: block; }
+      .card { width: 100%; }
+      .marker { display: none; }
+      .end { text-align: left; margin: 36px 0 0; }
+      .end .links { justify-content: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <aside class="rail">
+      <a class="rail-brand" href="#top">
+        Sina
+        <span>Stockholm</span>
+      </a>
+      <ol class="years">
+        <li><button type="button" data-year="2015">2015</button></li>
+        <li><button type="button" data-year="2018">2018</button></li>
+        <li><button type="button" data-year="2019">2019</button></li>
+        <li><button type="button" data-year="2021">2021</button></li>
+        <li><button type="button" data-year="2022">2022</button></li>
+      </ol>
+    </aside>
+
+    <main class="sheet" id="top">
+      <header class="hero">
+        <h1>Sina Darbouy</h1>
+        <p class="role">Cloud engineer · Stockholm</p>
+        <p class="lead">Kubernetes, AWS, and the pipelines around them. The line below is the path from writing .NET in Shiraz to running the platform at Plejd.</p>
+        <nav class="links" aria-label="Profiles">
+          <a href="https://noderings.com">NodeRings</a>
+          <a href="https://github.com/sinadarbouy">GitHub</a>
+          <a href="https://www.linkedin.com/in/sina-darbouy/">LinkedIn</a>
+          <a href="mailto:sinadarbouy@gmail.com">Email</a>
+        </nav>
+      </header>
+
+      <div class="trail" id="trail">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path id="route" d="M50 0 C50 5 30 6 30 10 C30 18 70 22 70 30 C70 38 30 42 30 50 C30 58 70 62 70 70 C70 78 34 82 34 90 C34 96 50 97 50 100" fill="none" stroke="#7d8f70" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+        </svg>
+        <div class="marker" id="marker"></div>
+
+        <article class="stop west" id="y2015" data-year="2015">
+          <div class="card">
+            <p class="meta"><span>2015 — 2019</span><span>Shiraz</span></p>
+            <h2>Shiraz</h2>
+            <p class="place">Shiraz University of Technology · Computer engineering</p>
+            <p class="summary">Where the work starts. Software, databases, Docker, and a first machine-learning project on bug classification.</p>
+            <button class="more" type="button" aria-expanded="false">Details</button>
+            <div class="detail">
+              <ul>
+                <li>Bachelor’s in computer engineering, 2015–2019.</li>
+                <li>Projects under faculty: PC control for servers, Docker, bug classification with machine learning.</li>
+                <li>Member of the IT Scientific Association.</li>
+                <li>2017, still a student: <a href="http://www.ebss.ir/">Ebss</a>, an online accounting site.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="stop east" id="y2018" data-year="2018">
+          <div class="card">
+            <p class="meta"><span>2018 — 2019</span><span>Shiraz</span></p>
+            <h2>Tourips</h2>
+            <p class="place">Full-stack developer · during the degree</p>
+            <p class="summary">A tour-ticket startup. The first product that had to stay up for people who were not in the room.</p>
+            <button class="more" type="button" aria-expanded="false">Details</button>
+            <div class="detail">
+              <ul>
+                <li>January 2018 – June 2019.</li>
+                <li>Interfaces in ASP.NET MVC, business logic in C#.</li>
+                <li>Schemas and queries in SQL Server.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="stop west" id="y2019" data-year="2019">
+          <div class="card">
+            <p class="meta"><span>2019 — 2021</span><span>Tehran</span></p>
+            <h2>Keepa</h2>
+            <p class="place">.NET developer · credit and deferred payments</p>
+            <p class="summary">APIs and microservices for the credit switch behind Kipaa. The same years include data and software work at eRam.</p>
+            <button class="more" type="button" aria-expanded="false">Details</button>
+            <div class="detail">
+              <ul>
+                <li>July 2019 – October 2021, Tehran.</li>
+                <li>REST APIs in C# and SQL Server for debt and payments, then microservices and load balancing.</li>
+                <li><a href="https://kipaa.ir/">Kipaa</a>, the credit switch those systems served.</li>
+                <li>Overlapping: data analyst and software engineer at eRam, June 2019 – October 2021.</li>
+                <li>Shorter builds in these years: <a href="https://atsez.ir/">Atsez</a>, a gym; <a href="https://glorit.ir/">Glorit</a>; <a href="https://www.eramkala.ir/">Eramkala</a>.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="stop east" id="y2021" data-year="2021">
+          <div class="card">
+            <p class="meta"><span>2021 — 2023</span><span>Gothenburg</span></p>
+            <h2>Chalmers</h2>
+            <p class="place">MSc, Software Engineering and Technology</p>
+            <p class="summary">The turn toward infrastructure. The thesis is about deploying containerized applications on Kubernetes without losing security or reliability.</p>
+            <button class="more" type="button" aria-expanded="false">Details</button>
+            <div class="detail">
+              <ul>
+                <li>Chalmers University of Technology, 2021–2023.</li>
+                <li>Thesis: ensuring secure and reliable deployment of containerized applications in Kubernetes.</li>
+                <li>December 2021: fourth place, Huawei real-time systems hackathon.</li>
+                <li>December 2021: fourth place, Einride self-driving challenge. Lane keeping from a camera, in Python.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="stop west" id="y2022" data-year="2022">
+          <div class="card">
+            <p class="meta"><span>2022 — now</span><span>Plejd</span></p>
+            <h2>Plejd</h2>
+            <p class="place">Cloud and DevOps engineer · Gothenburg, now Stockholm</p>
+            <p class="summary">Smart lighting, built in Sweden. The job is the cluster, the pipelines, and the messaging that lets the product ship.</p>
+            <button class="more" type="button" aria-expanded="false">Details</button>
+            <div class="detail">
+              <ul>
+                <li>March 2022 – present. Started in Gothenburg, now based in Stockholm. The master’s overlaps the first year.</li>
+                <li>CI on Kubernetes-hosted GitLab runners, Terraform, Amazon EKS, GitOps with Argo CD.</li>
+                <li>NATS for resilient messaging. Grafana and Datadog for the view of the system.</li>
+                <li>CKAD, 2024. CKA, 2025.</li>
+                <li>Open source on this stretch: <a href="https://github.com/sinadarbouy/mcp-nats">mcp-nats</a>, and work on GatewayD, a database gateway.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <div class="end" id="end">
+          <p class="here">You are here</p>
+          <h2>Stockholm</h2>
+          <p>The path is current. I build <a href="https://noderings.com">NodeRings</a>, a console for comparing and deploying cloud infrastructure.</p>
+          <nav class="links" aria-label="Contact">
+            <a href="mailto:sinadarbouy@gmail.com">sinadarbouy@gmail.com</a>
+            <a href="https://github.com/sinadarbouy">GitHub</a>
+            <a href="https://www.linkedin.com/in/sina-darbouy/">LinkedIn</a>
+          </nav>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const stops = [...document.querySelectorAll(".stop")];
+    const yearButtons = [...document.querySelectorAll(".years button")];
+    const trail = document.getElementById("trail");
+    const route = document.getElementById("route");
+    const marker = document.getElementById("marker");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    document.querySelectorAll(".card .more").forEach((button) => {
+      button.addEventListener("click", () => {
+        const card = button.closest(".card");
+        const open = card.classList.toggle("is-open");
+        button.setAttribute("aria-expanded", open ? "true" : "false");
+        placeMarker();
+      });
+    });
+
+    yearButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        document.getElementById("y" + button.dataset.year).scrollIntoView({
+          behavior: reduceMotion ? "auto" : "smooth",
+          block: "center"
+        });
+      });
+    });
+
+    function activeStop() {
+      const mid = window.innerHeight * 0.45;
+      let best = stops[0];
+      let bestDist = Infinity;
+      for (const stop of stops) {
+        const box = stop.getBoundingClientRect();
+        const dist = Math.abs(box.top + box.height / 2 - mid);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = stop;
+        }
+      }
+      stops.forEach((stop) => stop.classList.toggle("is-active", stop === best));
+      yearButtons.forEach((button) => {
+        if (button.dataset.year === best.dataset.year) button.setAttribute("aria-current", "true");
+        else button.removeAttribute("aria-current");
+      });
+    }
+
+    function placeMarker() {
+      if (window.innerWidth <= 800) return;
+      const length = route.getTotalLength();
+      const box = trail.getBoundingClientRect();
+      if (!box.height) return;
+      const travel = Math.min(Math.max(-box.top + window.innerHeight * 0.42, 0), box.height);
+      const point = route.getPointAtLength(length * (travel / box.height));
+      const svgPoint = route.ownerSVGElement.createSVGPoint();
+      svgPoint.x = point.x;
+      svgPoint.y = point.y;
+      const onScreen = svgPoint.matrixTransform(route.getScreenCTM());
+      marker.style.left = (onScreen.x - box.left) + "px";
+      marker.style.top = (onScreen.y - box.top) + "px";
+    }
+
+    function onScroll() {
+      activeStop();
+      placeMarker();
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
+  </script>
+</body>
 </html>
